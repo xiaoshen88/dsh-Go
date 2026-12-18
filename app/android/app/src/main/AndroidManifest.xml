@@ -322,6 +322,27 @@
                 android:value="Runs the user's local DeepSeek Harness agent server" />
         </service>
 
+        <service
+            android:name=".runtime.RootWatchdogService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Restarts the user's local agent server while root support is on" />
+        </service>
+
+        <receiver
+            android:name=".runtime.RootBootReceiver"
+            android:exported="true"
+            android:permission="android.permission.RECEIVE_BOOT_COMPLETED">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+            </intent-filter>
+        </receiver>
+
         <!-- Helps keep the active remote connection running in the background. -->
         <service
             android:name=".remote.RemoteBackgroundService"

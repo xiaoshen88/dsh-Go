@@ -20024,6 +20024,25 @@ class L10nKo extends L10n {
   String get phoneTawcUnavailable => '현재 설치 패키지에 tawcroot가 포함되어 있지 않거나 Android 10 미만이에요';
 
   @override
+  String get phoneChrootEngine => 'chroot 실제 root 실행';
+  @override
+  String get phoneChrootHint =>
+      '기본 꺼짐, 변경은 다음 실행에 적용되며 \'직접 실행\'과 \'tawcroot 빠른 실행\'과 배타적입니다. 시스템 root(Magisk / KernelSU / APatch)의 chroot로 PRoot 대신 로컬 엔진을 실행합니다. ptrace와 경로 변환 없이 가장 빠르게 시작하고 apt와 패키지 설치가 가장 원본에 가깝습니다. 대신 컨테이너 안 프로세스는 uid 0으로 실행되어 앱 샌드박스 제한을 받지 않습니다. 시작에 실패하면 자동으로 호환 실행으로 돌아갑니다.';
+
+  @override
+  String get phoneChrootFailedHint =>
+      '이 기기에서는 chroot가 시작되지 않아 호환 실행으로 돌아갔습니다. 엔진을 멈춘 뒤 켜서 다시 시도하세요.';
+
+  @override
+  String get phoneChrootUnavailable =>
+      '이 기기에는 사용할 수 있는 root가 없거나(su 없음) Android 8 미만입니다.';
+
+  @override
+  String get phoneChrootNoRoot =>
+      'su를 찾지 못했습니다. chroot는 Magisk / KernelSU / APatch의 root 권한이 필요합니다.';
+
+
+  @override
   String get phoneLaunchTawcroot => 'tawcroot';
 
   @override
@@ -25745,6 +25764,94 @@ class L10nKo extends L10n {
 
   @override
   String get askAiQuestionRemote => '내 컴퓨터나 서버는 어떻게 연결하고, 이 기기에서 직접 실행하는 것과 무엇이 다른가요?';
+
+  @override
+  String get rootSupportTitle => 'Root 지원(선택)';
+  @override
+  String get rootSupportIntro =>
+      'DSH Go는 보통 root가 필요하지 않습니다. 이 페이지는 선택 사항인 고급 기능으로, 켰을 때만 앱이 su로 root 권한을 써서 아래 세 가지를 합니다. 기본값은 모두 꺼짐이며, 꺼져 있으면 지금과 똑같이 동작합니다.';
+
+  @override
+  String rootSupportSuFound(String path) {
+    return '이 기기에서 root 셸을 찾았습니다: $path';
+  }
+
+  @override
+  String get rootSupportNoSu =>
+      '이 기기에서 root 셸(su)을 찾지 못했습니다. 모든 스위치가 비활성화되고 앱은 root를 얻으려 하지 않습니다.';
+
+  @override
+  String get rootSupportMaster => 'Root 지원 켜기';
+  @override
+  String get rootSupportMasterHint =>
+      '마스터 스위치입니다. 꺼져 있으면 아래 세 항목은 전혀 적용되지 않고 앱은 su를 호출하지 않습니다.';
+
+  @override
+  String get rootSupportGuest => '컨테이너 안에서 root로 실행';
+  @override
+  String get rootSupportGuestHint =>
+      'chroot 컨테이너 안의 DSH와 그것이 실행하는 명령이 root가 됩니다. chroot 실행에만 적용됩니다.';
+
+  @override
+  String get rootSupportBoot => '부팅 시 엔진 자동 시작';
+  @override
+  String get rootSupportDaemon => '엔진을 다시 띄우는 감시 서비스';
+  @override
+  String get rootSupportBootHint =>
+      '재부팅 후 앱이 su를 통해 직접 엔진을 시작합니다. 처음에는 root 관리자가 허용을 묻습니다.';
+
+  @override
+  String get rootSupportDaemonHint =>
+      '상시 알림이 표시되며, 엔진이 스스로 멈추면 다시 시작합니다. 직접 멈춘 경우에는 다시 시작하지 않습니다.';
+
+  @override
+  String get rootSupportStopFirst =>
+      '먼저 엔진을 멈추세요: 한 번 실행에는 한 사용자만 있고, root로 쓴 파일은 소유자가 계속 root입니다.';
+
+  @override
+  String get rootSupportRiskTitle => '켜기 전에 꼭 확인하세요';
+  @override
+  String get rootSupportRiskGuest =>
+      'root로 실행한다는 건 컨테이너 안의 어떤 코드든(모델이 작성한 명령 포함) 시스템 파일과 앱 데이터를 바꿀 수 있다는 뜻입니다. 샌드박스가 아닌 실제 권한입니다.';
+
+  @override
+  String get rootSupportRiskFiles =>
+      'root로 쓴 파일은 소유자가 root입니다. 나중에 이걸 끄고 앱 권한으로 실행하면 그 파일들을 읽지 못할 수 있습니다. 런타임을 다시 설치하거나 소유자를 고치세요.';
+
+  @override
+  String get rootSupportRiskBoot =>
+      '부팅 자동 시작과 감시 서비스는 앱을 열지 않아도 엔진을 시작합니다. 알림에 항상 표시되며, 앱에서 언제든 끌 수 있습니다.';
+
+  @override
+  String get rootSupportTestTitle => '명령 하나 실행해 보기';
+  @override
+  String get rootSupportTestHint =>
+      'Root 지원이 켜져 있을 때만 사용할 수 있습니다. 명령은 su -c로 실행되고 출력과 종료 코드가 아래에 표시되며 로그에도 기록됩니다.';
+
+  @override
+  String get rootSupportTestRun => '실행';
+  @override
+  String get rootSupportTestRunning => '실행 중…';
+  @override
+  String get rootSupportLogTitle => '최근 root 명령';
+  @override
+  String get rootSupportLogEmpty => '아직 없습니다. 앱이 su를 호출할 때마다 시간과 종료 코드가 기록됩니다.';
+  @override
+  String get rootSupportOnboardingNote =>
+      '이 단계는 통째로 건너뛸 수 있습니다. 나중에 켜려면 설정 › 엔진 › Root 지원에서 같은 페이지를 열 수 있습니다.';
+
+  @override
+  String get rootSupportSkip => '건너뛰기';
+  @override
+  String get rootSupportContinue => '계속';
+  @override
+  String get rootSupportChangeFailed => '저장하지 못했습니다. 다시 시도하세요';
+  @override
+  String get rootSupportSettingsTitle => 'Root 지원';
+  @override
+  String get rootSupportSettingsHint =>
+      '선택 사항: 컨테이너 내 root, 부팅 시 자동 실행, 감시 서비스. 기본 꺼짐.';
+
 
   @override
   String get phoneRuntimeUpgradeBase =>

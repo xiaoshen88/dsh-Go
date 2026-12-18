@@ -1,0 +1,39 @@
+{
+  "@@locale": "zh",
+  "rootSupportTitle": "Root 支持（可选）",
+  "rootSupportIntro": "DSH Go 平时不需要 Root。这一页是可选的高级功能：开启后，App 才会通过 su 以 root 身份做下面这三件额外的事。默认全部关闭，不开启时行为和现在完全一样。",
+  "rootSupportSuFound": "在这台手机上找到了 root shell：{path}",
+  "@rootSupportSuFound": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "rootSupportNoSu": "这台手机上没找到 root shell（su）。全部开关都不可用，App 也不会尝试提权。",
+  "rootSupportMaster": "启用 Root 支持",
+  "rootSupportMasterHint": "总开关。关闭时下面三项一律不生效，App 不再调用 su。",
+  "rootSupportGuest": "容器内以 root 运行",
+  "rootSupportGuestHint": "chroot 容器里的 DSH 和它执行的命令都是 root。只对 chroot 启动方式有效。",
+  "rootSupportBoot": "开机自动启动引擎",
+  "rootSupportDaemon": "守护服务，自动拉起引擎",
+  "rootSupportBootHint": "手机重启后由 App 自己调用 su 启动引擎。首次仍会弹出 root 授权。",
+  "rootSupportDaemonHint": "前台常驻通知，引擎自己退出时自动重新启动；你手动停止引擎则不重启。",
+  "rootSupportStopFirst": "先停止引擎：一次运行只能有一个身份，root 写下的文件属主也是 root。",
+  "rootSupportRiskTitle": "开启前请确认你已经了解",
+  "rootSupportRiskGuest": "以 root 运行意味着容器里的任何代码（包括模型生成的命令）都能改系统文件和 App 数据；这是真实提权，不是沙箱。",
+  "rootSupportRiskFiles": "root 身份写出的文件属主是 root，之后关掉这个选项、改用普通身份启动时，可能读不了这些文件，需要重装运行时或手动改属主。",
+  "rootSupportRiskBoot": "开机自启和守护服务会在你不知情时启动引擎；通知栏会一直显示状态，随时可以在 App 里关掉。",
+  "rootSupportTestTitle": "试运行一条命令",
+  "rootSupportTestHint": "只在开启 Root 支持后可用。命令通过 su -c 执行，输出和退出码显示在下面，并会记入日志。",
+  "rootSupportTestRun": "运行",
+  "rootSupportTestRunning": "正在运行…",
+  "rootSupportLogTitle": "最近的 root 命令",
+  "rootSupportLogEmpty": "还没有执行过。App 每次调用 su 都会记一行时间和退出码。",
+  "rootSupportOnboardingNote": "这一步可以整页跳过。之后想开，可以在「设置 › 引擎 › Root 支持」里找到同一页。",
+  "rootSupportSkip": "跳过",
+  "rootSupportContinue": "继续",
+  "rootSupportChangeFailed": "没能保存，请稍后再试",
+  "rootSupportSettingsTitle": "Root 支持",
+  "rootSupportSettingsHint": "可选：容器内 root、开机自启、守护服务。默认关闭。"
+}

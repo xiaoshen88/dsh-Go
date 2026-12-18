@@ -86,6 +86,7 @@ OnboardingStep? initialOnboardingStep({
       SetupStep.slim => OnboardingStep.slim,
       SetupStep.appearance => OnboardingStep.appearance,
       SetupStep.access => OnboardingStep.access,
+      SetupStep.root => OnboardingStep.root,
       SetupStep.connect when !connected => OnboardingStep.apiKey,
       _ => needsRuntime ? OnboardingStep.finishing : null,
     };
@@ -259,6 +260,12 @@ class _RootGateState extends ConsumerState<RootGate> {
   }
 
   void _afterAccess() {
+    unawaited(_prefs.setSetupStep(SetupStep.root));
+    _goTo(OnboardingStep.root);
+  }
+
+  /// Root 支持 is done (turned on, left off, or skipped): on to the connection.
+  void _afterRoot() {
     final connected = ref.read(settingsProvider).hasModelAccess || ref.read(onboardingPrefsProvider).keySkipped;
     if (connected) return _finishBeside();
     unawaited(_prefs.setSetupStep(SetupStep.connect));
@@ -367,6 +374,7 @@ class _RootGateState extends ConsumerState<RootGate> {
       OnboardingStep.slim ||
       OnboardingStep.appearance ||
       OnboardingStep.access ||
+      OnboardingStep.root ||
       OnboardingStep.apiKey ||
       OnboardingStep.finishing => true,
       _ => false,
@@ -486,6 +494,7 @@ class _RootGateState extends ConsumerState<RootGate> {
           onSlimDone: _afterSlim,
           onAppearanceDone: _afterAppearance,
           onAccessDone: _afterAccess,
+          onRootDone: _afterRoot,
           onFinished: _afterFinishing,
           onRemote: _useRemote,
           onWelcomeDone: () {

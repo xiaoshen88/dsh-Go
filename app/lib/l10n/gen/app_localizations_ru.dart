@@ -21697,6 +21697,25 @@ class L10nRu extends L10n {
   String get phoneTawcUnavailable => 'Эта сборка не содержит tawcroot или версия Android ниже 10';
 
   @override
+  String get phoneChrootEngine => 'Запуск chroot (настоящий root)';
+  @override
+  String get phoneChrootHint =>
+      'По умолчанию выключено; изменение применяется при следующем запуске. Несовместимо с «прямым запуском» и быстрым запуском tawcroot. Запускает локальный движок в настоящем chroot через системный root (Magisk / KernelSU / APatch) вместо PRoot: без ptrace и подмены путей, самый быстрый старт, apt и установка пакетов ближе всего к нативным. Цена — процессы в контейнере работают как uid 0 и больше не ограничены песочницей приложения. При неудаче приложение само вернётся к совместимому запуску.';
+
+  @override
+  String get phoneChrootFailedHint =>
+      'На этом телефоне chroot не запустился, используется совместимый запуск. Остановите движок и включите снова, чтобы повторить.';
+
+  @override
+  String get phoneChrootUnavailable =>
+      'На этом телефоне нет доступного root (su не найден) или версия Android ниже 8.';
+
+  @override
+  String get phoneChrootNoRoot =>
+      'su не найден: для chroot нужно разрешение root от Magisk, KernelSU или APatch.';
+
+
+  @override
   String get phoneLaunchTawcroot => 'tawcroot';
 
   @override
@@ -28012,6 +28031,98 @@ class L10nRu extends L10n {
   @override
   String get askAiQuestionRemote =>
       'Как подключить свой компьютер или сервер и чем это отличается от работы на этом телефоне?';
+
+  @override
+  String get rootSupportTitle => 'Поддержка root (необязательно)';
+  @override
+  String get rootSupportIntro =>
+      'DSH Go обычно не нужен root. Эта страница — необязательная продвинутая функция: только после её включения приложение использует su, чтобы делать три вещи от имени root. По умолчанию всё выключено, и пока оно выключено, приложение ведёт себя как раньше.';
+
+  @override
+  String rootSupportSuFound(String path) {
+    return 'На этом телефоне найден root shell: $path';
+  }
+
+  @override
+  String get rootSupportNoSu =>
+      'На этом телефоне не найден root shell (su). Все переключатели недоступны, и приложение не пытается получить root.';
+
+  @override
+  String get rootSupportMaster => 'Включить поддержку root';
+  @override
+  String get rootSupportMasterHint =>
+      'Главный переключатель. Пока он выключен, три пункта ниже не действуют и приложение перестаёт вызывать su.';
+
+  @override
+  String get rootSupportGuest => 'Запускать как root внутри контейнера';
+  @override
+  String get rootSupportGuestHint =>
+      'DSH в chroot-контейнере и выполняемые им команды работают как root. Действует только для chroot-запуска.';
+
+  @override
+  String get rootSupportBoot => 'Запускать движок при загрузке';
+  @override
+  String get rootSupportDaemon => 'Сторожевой сервис, перезапускающий движок';
+  @override
+  String get rootSupportBootHint =>
+      'После перезагрузки приложение само запускает движок через su. В первый раз root-менеджер всё равно спросит разрешение.';
+
+  @override
+  String get rootSupportDaemonHint =>
+      'Постоянное уведомление; перезапускает движок, если он остановился сам. Остановка по вашей команде остаётся остановкой.';
+
+  @override
+  String get rootSupportStopFirst =>
+      'Сначала остановите движок: у одного запуска один пользователь, а файлы, записанные от root, остаются принадлежать root.';
+
+  @override
+  String get rootSupportRiskTitle => 'Узнайте это перед включением';
+  @override
+  String get rootSupportRiskGuest =>
+      'Работа от root означает, что любой код в контейнере (включая команды, написанные моделью) может менять системные файлы и данные приложения. Это настоящие привилегии, а не песочница.';
+
+  @override
+  String get rootSupportRiskFiles =>
+      'Файлы, записанные от root, принадлежат root. Если потом выключить это и запустить как приложение, эти файлы могут стать нечитаемыми; переустановите среду или исправьте владельца.';
+
+  @override
+  String get rootSupportRiskBoot =>
+      'Автозапуск и сторожевой сервис запускают движок без открытия приложения. Уведомление всегда это показывает, и выводить можно в любой момент в приложении.';
+
+  @override
+  String get rootSupportTestTitle => 'Попробовать одну команду';
+  @override
+  String get rootSupportTestHint =>
+      'Доступно, только пока поддержка root включена. Команда выполняется через su -c; вывод и код возврата показываются ниже и пишутся в журнал.';
+
+  @override
+  String get rootSupportTestRun => 'Выполнить';
+  @override
+  String get rootSupportTestRunning => 'Выполняется…';
+  @override
+  String get rootSupportLogTitle => 'Последние root-команды';
+  @override
+  String get rootSupportLogEmpty =>
+      'Пока ничего. Каждый вызов su приложением записывается со временем и кодом возврата.';
+
+  @override
+  String get rootSupportOnboardingNote =>
+      'Этот шаг можно пропустить целиком. Чтобы включить позже, та же страница в разделе Настройки › Движок › Поддержка root.';
+
+  @override
+  String get rootSupportSkip => 'Пропустить';
+  @override
+  String get rootSupportContinue => 'Продолжить';
+  @override
+  String get rootSupportChangeFailed =>
+      'Не удалось сохранить; попробуйте снова';
+
+  @override
+  String get rootSupportSettingsTitle => 'Поддержка root';
+  @override
+  String get rootSupportSettingsHint =>
+      'Необязательно: root внутри контейнера, автозапуск при загрузке, сторожевой сервис. По умолчанию выключено.';
+
 
   @override
   String get phoneRuntimeUpgradeBase =>

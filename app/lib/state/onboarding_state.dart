@@ -63,6 +63,9 @@ enum SetupStep {
   /// 想让 DSH Go 帮你做哪些事, and the permissions that takes.
   access,
 
+  /// Root 支持: optional root access, off by default.
+  root,
+
   /// 连接 DeepSeek.
   connect,
 

@@ -21136,6 +21136,25 @@ class L10nEs extends L10n {
   String get phoneTawcUnavailable => 'Esta compilación no incluye tawcroot o Android es anterior a la versión 10';
 
   @override
+  String get phoneChrootEngine => 'Lanzamiento chroot (root real)';
+  @override
+  String get phoneChrootHint =>
+      'Desactivado por defecto; el cambio se aplica en el siguiente inicio. Exclusivo con el lanzamiento directo y el rápido tawcroot. Ejecuta el motor local en un chroot real mediante el root del sistema (Magisk / KernelSU / APatch) en lugar de PRoot: sin ptrace ni traducción de rutas, el inicio más rápido, y apt e instalaciones más cercanos a lo nativo. La contrapartida es que los procesos del contenedor corren como uid 0 y ya no están limitados por el sandbox de la app. Si no arranca, la app vuelve sola al lanzamiento compatible.';
+
+  @override
+  String get phoneChrootFailedHint =>
+      'chroot no arrancó en este teléfono, así que se usa el lanzamiento compatible. Detén el motor y actívalo para reintentar.';
+
+  @override
+  String get phoneChrootUnavailable =>
+      'Este teléfono no tiene root utilizable (no se encontró su) o usa una versión anterior a Android 8.';
+
+  @override
+  String get phoneChrootNoRoot =>
+      'No se encontró su: chroot necesita permisos de root de Magisk, KernelSU o APatch.';
+
+
+  @override
   String get phoneLaunchTawcroot => 'tawcroot';
 
   @override
@@ -27209,6 +27228,98 @@ class L10nEs extends L10n {
   @override
   String get askAiQuestionRemote =>
       '¿Cómo conecto mi computadora o servidor y en qué se diferencia de usar este teléfono?';
+
+  @override
+  String get rootSupportTitle => 'Soporte de root (opcional)';
+  @override
+  String get rootSupportIntro =>
+      'DSH Go normalmente no necesita root. Esta página es una función avanzada opcional: solo después de activarla usa la app su para hacer estas tres cosas como root. Todo está desactivado por defecto y, mientras lo esté, la app se comporta igual que ahora.';
+
+  @override
+  String rootSupportSuFound(String path) {
+    return 'Se encontró un shell root en este teléfono: $path';
+  }
+
+  @override
+  String get rootSupportNoSu =>
+      'No se encontró ningún shell root (su) en este teléfono. Todos los interruptores quedan no disponibles y la app no intentará obtener root.';
+
+  @override
+  String get rootSupportMaster => 'Activar soporte de root';
+  @override
+  String get rootSupportMasterHint =>
+      'El interruptor principal. Mientras esté desactivado, los tres de abajo no surten efecto y la app deja de llamar a su.';
+
+  @override
+  String get rootSupportGuest => 'Ejecutar como root dentro del contenedor';
+  @override
+  String get rootSupportGuestHint =>
+      'DSH en el contenedor chroot y los comandos que ejecuta son root. Solo aplica al lanzamiento chroot.';
+
+  @override
+  String get rootSupportBoot => 'Iniciar el motor al encender';
+  @override
+  String get rootSupportDaemon => 'Servicio vigilante que reinicia el motor';
+  @override
+  String get rootSupportBootHint =>
+      'Tras reiniciar, la app arranca el motor por sí misma mediante su. La primera vez el gestor de root seguirá pidiendo permiso.';
+
+  @override
+  String get rootSupportDaemonHint =>
+      'Notificación persistente; reinicia el motor si se detiene solo. Una detención que pediste se queda detenida.';
+
+  @override
+  String get rootSupportStopFirst =>
+      'Detén el motor primero: una ejecución tiene un solo usuario, y los archivos escritos como root siguen siendo de root.';
+
+  @override
+  String get rootSupportRiskTitle => 'Ten esto en cuenta antes de activarlo';
+  @override
+  String get rootSupportRiskGuest =>
+      'Ejecutar como root significa que cualquier código del contenedor (incluidas las órdenes que escriba el modelo) puede cambiar archivos del sistema y datos de la app. Son privilegios reales, no un sandbox.';
+
+  @override
+  String get rootSupportRiskFiles =>
+      'Los archivos escritos como root son propiedad de root. Si luego lo desactivas y vuelves a lanzar como la app, esos archivos pueden quedar ilegibles; reinstala el entorno o corrige la propiedad.';
+
+  @override
+  String get rootSupportRiskBoot =>
+      'El inicio al encender y el servicio vigilante arrancan el motor sin que abras la app. La notificación siempre lo muestra y puedes desactivarlo en la app cuando quieras.';
+
+  @override
+  String get rootSupportTestTitle => 'Probar un comando';
+  @override
+  String get rootSupportTestHint =>
+      'Solo disponible con el soporte de root activado. El comando se ejecuta mediante su -c; su salida y código de salida se muestran abajo y se anotan en el registro.';
+
+  @override
+  String get rootSupportTestRun => 'Ejecutar';
+  @override
+  String get rootSupportTestRunning => 'Ejecutando…';
+  @override
+  String get rootSupportLogTitle => 'Comandos root recientes';
+  @override
+  String get rootSupportLogEmpty =>
+      'Nada todavía. Cada llamada a su que hace la app se registra con hora y código de salida.';
+
+  @override
+  String get rootSupportOnboardingNote =>
+      'Puedes saltarte todo este paso. Para activarlo más tarde, la misma página está en Ajustes › Motor › Soporte de root.';
+
+  @override
+  String get rootSupportSkip => 'Omitir';
+  @override
+  String get rootSupportContinue => 'Continuar';
+  @override
+  String get rootSupportChangeFailed =>
+      'No se pudo guardar; inténtalo de nuevo';
+
+  @override
+  String get rootSupportSettingsTitle => 'Soporte de root';
+  @override
+  String get rootSupportSettingsHint =>
+      'Opcional: root dentro del contenedor, inicio al encender, servicio vigilante. Desactivado por defecto.';
+
 
   @override
   String get phoneRuntimeUpgradeBase =>

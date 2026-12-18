@@ -19929,6 +19929,25 @@ class L10nZh extends L10n {
   String get phoneTawcUnavailable => '当前安装包不含 tawcroot，或系统低于 Android 10';
 
   @override
+  String get phoneChrootEngine => 'chroot 真根启动';
+  @override
+  String get phoneChrootHint =>
+      '默认关闭，改动下次启动生效，和「直接启动」「tawcroot 加速启动」互斥。用系统 root（Magisk / KernelSU / APatch）的 chroot 代替 PRoot 运行本机引擎：没有 ptrace 和路径翻译，启动最快，apt 和装包也最接近原生。代价是容器里的进程以 uid 0 运行，不再受应用沙箱限制。启动失败会自动改回兼容启动。';
+
+  @override
+  String get phoneChrootFailedHint =>
+      '这台手机上 chroot 没有启动成功，已改用兼容启动。停止引擎后打开可再试一次。';
+
+  @override
+  String get phoneChrootUnavailable =>
+      '这台手机没有可用的 root（未找到 su），或系统低于 Android 8。';
+
+  @override
+  String get phoneChrootNoRoot =>
+      '没有找到 su，chroot 需要 Magisk / KernelSU / APatch 的 root 授权。';
+
+
+  @override
   String get phoneLaunchTawcroot => 'tawcroot';
 
   @override
@@ -25623,6 +25642,82 @@ class L10nZh extends L10n {
 
   @override
   String get askAiQuestionRemote => '怎么连接自己的电脑或服务器？和用本机有什么不同？';
+
+  @override
+  String get rootSupportTitle => 'Root 支持（可选）';
+  @override
+  String get rootSupportIntro =>
+      'DSH Go 平时不需要 Root。这一页是可选的高级功能：开启后，App 才会通过 su 以 root 身份做下面这三件额外的事。默认全部关闭，不开启时行为和现在完全一样。';
+
+  @override
+  String rootSupportSuFound(String path) {
+    return '在这台手机上找到了 root shell：$path';
+  }
+
+  @override
+  String get rootSupportNoSu => '这台手机上没找到 root shell（su）。全部开关都不可用，App 也不会尝试提权。';
+  @override
+  String get rootSupportMaster => '启用 Root 支持';
+  @override
+  String get rootSupportMasterHint => '总开关。关闭时下面三项一律不生效，App 不再调用 su。';
+  @override
+  String get rootSupportGuest => '容器内以 root 运行';
+  @override
+  String get rootSupportGuestHint =>
+      'chroot 容器里的 DSH 和它执行的命令都是 root。只对 chroot 启动方式有效。';
+
+  @override
+  String get rootSupportBoot => '开机自动启动引擎';
+  @override
+  String get rootSupportDaemon => '守护服务，自动拉起引擎';
+  @override
+  String get rootSupportBootHint => '手机重启后由 App 自己调用 su 启动引擎。首次仍会弹出 root 授权。';
+  @override
+  String get rootSupportDaemonHint => '前台常驻通知，引擎自己退出时自动重新启动；你手动停止引擎则不重启。';
+  @override
+  String get rootSupportStopFirst => '先停止引擎：一次运行只能有一个身份，root 写下的文件属主也是 root。';
+  @override
+  String get rootSupportRiskTitle => '开启前请确认你已经了解';
+  @override
+  String get rootSupportRiskGuest =>
+      '以 root 运行意味着容器里的任何代码（包括模型生成的命令）都能改系统文件和 App 数据；这是真实提权，不是沙箱。';
+
+  @override
+  String get rootSupportRiskFiles =>
+      'root 身份写出的文件属主是 root，之后关掉这个选项、改用普通身份启动时，可能读不了这些文件，需要重装运行时或手动改属主。';
+
+  @override
+  String get rootSupportRiskBoot =>
+      '开机自启和守护服务会在你不知情时启动引擎；通知栏会一直显示状态，随时可以在 App 里关掉。';
+
+  @override
+  String get rootSupportTestTitle => '试运行一条命令';
+  @override
+  String get rootSupportTestHint =>
+      '只在开启 Root 支持后可用。命令通过 su -c 执行，输出和退出码显示在下面，并会记入日志。';
+
+  @override
+  String get rootSupportTestRun => '运行';
+  @override
+  String get rootSupportTestRunning => '正在运行…';
+  @override
+  String get rootSupportLogTitle => '最近的 root 命令';
+  @override
+  String get rootSupportLogEmpty => '还没有执行过。App 每次调用 su 都会记一行时间和退出码。';
+  @override
+  String get rootSupportOnboardingNote =>
+      '这一步可以整页跳过。之后想开，可以在「设置 › 引擎 › Root 支持」里找到同一页。';
+
+  @override
+  String get rootSupportSkip => '跳过';
+  @override
+  String get rootSupportContinue => '继续';
+  @override
+  String get rootSupportChangeFailed => '没能保存，请稍后再试';
+  @override
+  String get rootSupportSettingsTitle => 'Root 支持';
+  @override
+  String get rootSupportSettingsHint => '可选：容器内 root、开机自启、守护服务。默认关闭。';
 
   @override
   String get phoneRuntimeUpgradeBase => '新引擎和现有 Linux 环境可能不兼容，更新已暂停，原有环境和工具都完好。\n\n请先完整备份再联系维护者迁移，千万别直接重置或卸载 App。';

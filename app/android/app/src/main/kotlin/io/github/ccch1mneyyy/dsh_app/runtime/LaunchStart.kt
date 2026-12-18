@@ -94,4 +94,11 @@ object LaunchStart {
             decisionLatch.countDown()
         }
     }
+
+    /** The same two Flutter settings, for a start with no Activity (root support at boot, watchdog). */
+    internal fun phoneStorage(context: Context): Boolean =
+        context.getSharedPreferences(FLUTTER_PREFS, Context.MODE_PRIVATE).getBoolean(K_PHONE_STORAGE, false)
+
+    internal fun visualReplies(context: Context): Boolean =
+        context.getSharedPreferences(FLUTTER_PREFS, Context.MODE_PRIVATE).getBoolean(K_VISUAL_REPLIES, true)
 }

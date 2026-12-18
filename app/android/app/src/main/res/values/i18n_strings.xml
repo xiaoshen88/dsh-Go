@@ -314,6 +314,10 @@
     <string name="service_running">Local DSH is running</string>
     <string name="service_stopping">Stopping…</string>
     <string name="service_title">Local DSH</string>
+    <string name="root_daemon_channel">Root support</string>
+    <string name="root_daemon_channel_description">Keeps the local engine running while root support is on</string>
+    <string name="root_daemon_text">Root support: keeping the local engine alive</string>
+    <string name="root_daemon_stop">Stop the watchdog</string>
     <string name="service_stop_phone">Stop phone control</string>
     <string name="service_stop">Stop engine</string>
     <string name="service_package_checksum_failed">Runtime verification failed (SHA-256 mismatch). Reinstall the app</string>

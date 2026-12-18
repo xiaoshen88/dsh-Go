@@ -36791,6 +36791,36 @@ abstract class L10n {
   /// **'当前安装包不含 tawcroot，或系统低于 Android 10'**
   String get phoneTawcUnavailable;
 
+  /// No description provided for @phoneChrootEngine.
+  ///
+  /// In zh, this message translates to:
+  /// **'chroot 真根启动'**
+  String get phoneChrootEngine;
+
+  /// No description provided for @phoneChrootHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'默认关闭，改动下次启动生效，和「直接启动」「tawcroot 加速启动」互斥。用系统 root（Magisk / KernelSU / APatch）的 chroot 代替 PRoot 运行本机引擎：没有 ptrace 和路径翻译，启动最快，apt 和装包也最接近原生。代价是容器里的进程以 uid 0 运行，不再受应用沙箱限制。启动失败会自动改回兼容启动。'**
+  String get phoneChrootHint;
+
+  /// No description provided for @phoneChrootFailedHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'这台手机上 chroot 没有启动成功，已改用兼容启动。停止引擎后打开可再试一次。'**
+  String get phoneChrootFailedHint;
+
+  /// No description provided for @phoneChrootUnavailable.
+  ///
+  /// In zh, this message translates to:
+  /// **'这台手机没有可用的 root（未找到 su），或系统低于 Android 8。'**
+  String get phoneChrootUnavailable;
+
+  /// No description provided for @phoneChrootNoRoot.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有找到 su，chroot 需要 Magisk / KernelSU / APatch 的 root 授权。'**
+  String get phoneChrootNoRoot;
+
   /// No description provided for @phoneLaunchTawcroot.
   ///
   /// In zh, this message translates to:
@@ -46828,6 +46858,180 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'怎么连接自己的电脑或服务器？和用本机有什么不同？'**
   String get askAiQuestionRemote;
+
+  /// No description provided for @rootSupportTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'Root 支持（可选）'**
+  String get rootSupportTitle;
+
+  /// No description provided for @rootSupportIntro.
+  ///
+  /// In zh, this message translates to:
+  /// **'DSH Go 平时不需要 Root。这一页是可选的高级功能：开启后，App 才会通过 su 以 root 身份做下面这三件额外的事。默认全部关闭，不开启时行为和现在完全一样。'**
+  String get rootSupportIntro;
+
+  /// No description provided for @rootSupportSuFound.
+  ///
+  /// In zh, this message translates to:
+  /// **'在这台手机上找到了 root shell：{path}'**
+  String rootSupportSuFound(String path);
+
+  /// No description provided for @rootSupportNoSu.
+  ///
+  /// In zh, this message translates to:
+  /// **'这台手机上没找到 root shell（su）。全部开关都不可用，App 也不会尝试提权。'**
+  String get rootSupportNoSu;
+
+  /// No description provided for @rootSupportMaster.
+  ///
+  /// In zh, this message translates to:
+  /// **'启用 Root 支持'**
+  String get rootSupportMaster;
+
+  /// No description provided for @rootSupportMasterHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'总开关。关闭时下面三项一律不生效，App 不再调用 su。'**
+  String get rootSupportMasterHint;
+
+  /// No description provided for @rootSupportGuest.
+  ///
+  /// In zh, this message translates to:
+  /// **'容器内以 root 运行'**
+  String get rootSupportGuest;
+
+  /// No description provided for @rootSupportGuestHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'chroot 容器里的 DSH 和它执行的命令都是 root。只对 chroot 启动方式有效。'**
+  String get rootSupportGuestHint;
+
+  /// No description provided for @rootSupportBoot.
+  ///
+  /// In zh, this message translates to:
+  /// **'开机自动启动引擎'**
+  String get rootSupportBoot;
+
+  /// No description provided for @rootSupportDaemon.
+  ///
+  /// In zh, this message translates to:
+  /// **'守护服务，自动拉起引擎'**
+  String get rootSupportDaemon;
+
+  /// No description provided for @rootSupportBootHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'手机重启后由 App 自己调用 su 启动引擎。首次仍会弹出 root 授权。'**
+  String get rootSupportBootHint;
+
+  /// No description provided for @rootSupportDaemonHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'前台常驻通知，引擎自己退出时自动重新启动；你手动停止引擎则不重启。'**
+  String get rootSupportDaemonHint;
+
+  /// No description provided for @rootSupportStopFirst.
+  ///
+  /// In zh, this message translates to:
+  /// **'先停止引擎：一次运行只能有一个身份，root 写下的文件属主也是 root。'**
+  String get rootSupportStopFirst;
+
+  /// No description provided for @rootSupportRiskTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'开启前请确认你已经了解'**
+  String get rootSupportRiskTitle;
+
+  /// No description provided for @rootSupportRiskGuest.
+  ///
+  /// In zh, this message translates to:
+  /// **'以 root 运行意味着容器里的任何代码（包括模型生成的命令）都能改系统文件和 App 数据；这是真实提权，不是沙箱。'**
+  String get rootSupportRiskGuest;
+
+  /// No description provided for @rootSupportRiskFiles.
+  ///
+  /// In zh, this message translates to:
+  /// **'root 身份写出的文件属主是 root，之后关掉这个选项、改用普通身份启动时，可能读不了这些文件，需要重装运行时或手动改属主。'**
+  String get rootSupportRiskFiles;
+
+  /// No description provided for @rootSupportRiskBoot.
+  ///
+  /// In zh, this message translates to:
+  /// **'开机自启和守护服务会在你不知情时启动引擎；通知栏会一直显示状态，随时可以在 App 里关掉。'**
+  String get rootSupportRiskBoot;
+
+  /// No description provided for @rootSupportTestTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'试运行一条命令'**
+  String get rootSupportTestTitle;
+
+  /// No description provided for @rootSupportTestHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'只在开启 Root 支持后可用。命令通过 su -c 执行，输出和退出码显示在下面，并会记入日志。'**
+  String get rootSupportTestHint;
+
+  /// No description provided for @rootSupportTestRun.
+  ///
+  /// In zh, this message translates to:
+  /// **'运行'**
+  String get rootSupportTestRun;
+
+  /// No description provided for @rootSupportTestRunning.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在运行…'**
+  String get rootSupportTestRunning;
+
+  /// No description provided for @rootSupportLogTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'最近的 root 命令'**
+  String get rootSupportLogTitle;
+
+  /// No description provided for @rootSupportLogEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有执行过。App 每次调用 su 都会记一行时间和退出码。'**
+  String get rootSupportLogEmpty;
+
+  /// No description provided for @rootSupportOnboardingNote.
+  ///
+  /// In zh, this message translates to:
+  /// **'这一步可以整页跳过。之后想开，可以在「设置 › 引擎 › Root 支持」里找到同一页。'**
+  String get rootSupportOnboardingNote;
+
+  /// No description provided for @rootSupportSkip.
+  ///
+  /// In zh, this message translates to:
+  /// **'跳过'**
+  String get rootSupportSkip;
+
+  /// No description provided for @rootSupportContinue.
+  ///
+  /// In zh, this message translates to:
+  /// **'继续'**
+  String get rootSupportContinue;
+
+  /// No description provided for @rootSupportChangeFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'没能保存，请稍后再试'**
+  String get rootSupportChangeFailed;
+
+  /// No description provided for @rootSupportSettingsTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'Root 支持'**
+  String get rootSupportSettingsTitle;
+
+  /// No description provided for @rootSupportSettingsHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'可选：容器内 root、开机自启、守护服务。默认关闭。'**
+  String get rootSupportSettingsHint;
 
   /// No description provided for @phoneRuntimeUpgradeBase.
   ///

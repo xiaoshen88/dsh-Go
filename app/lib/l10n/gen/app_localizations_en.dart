@@ -20875,6 +20875,25 @@ class L10nEn extends L10n {
   String get phoneTawcUnavailable => 'tawcroot isn’t included in this build, or Android is below 10';
 
   @override
+  String get phoneChrootEngine => 'chroot (real root) launch';
+  @override
+  String get phoneChrootHint =>
+      'Off by default; a change applies on the next start. Exclusive with direct launch and tawcroot fast launch. Runs the local engine in a real chroot through the system root (Magisk / KernelSU / APatch) instead of PRoot: no ptrace, no path translation, the fastest start, and apt and package installs behave closest to native. The trade-off is that processes inside the container run as uid 0 and are no longer confined by the app sandbox. If it can’t start, the app goes back to compatible launch on its own.';
+
+  @override
+  String get phoneChrootFailedHint =>
+      'chroot didn’t start on this phone, so compatible launch is used. Stop the engine and turn this on to try again.';
+
+  @override
+  String get phoneChrootUnavailable =>
+      'This phone has no usable root (no su found), or runs a version older than Android 8.';
+
+  @override
+  String get phoneChrootNoRoot =>
+      'No su found: chroot needs a root grant from Magisk, KernelSU or APatch.';
+
+
+  @override
   String get phoneLaunchTawcroot => 'tawcroot';
 
   @override
@@ -26862,6 +26881,96 @@ class L10nEn extends L10n {
   @override
   String get askAiQuestionRemote =>
       'How do I connect my own computer or server, and how is that different from this phone?';
+
+  @override
+  String get rootSupportTitle => 'Root support (optional)';
+  @override
+  String get rootSupportIntro =>
+      'DSH Go does not need root. This page is an optional advanced feature: only after you turn it on does the app use su to do these three extra things as root. Everything is off by default, and with it off the app behaves exactly as it does now.';
+
+  @override
+  String rootSupportSuFound(String path) {
+    return 'Found a root shell on this phone: $path';
+  }
+
+  @override
+  String get rootSupportNoSu =>
+      'No root shell (su) found on this phone. Every switch stays unavailable and the app will not try to gain root.';
+
+  @override
+  String get rootSupportMaster => 'Enable root support';
+  @override
+  String get rootSupportMasterHint =>
+      'The master switch. While it is off, none of the three below apply and the app stops calling su.';
+
+  @override
+  String get rootSupportGuest => 'Run as root inside the container';
+  @override
+  String get rootSupportGuestHint =>
+      'DSH in the chroot container, and the commands it runs, are root. Only applies to the chroot launch.';
+
+  @override
+  String get rootSupportBoot => 'Start the engine at boot';
+  @override
+  String get rootSupportDaemon => 'Watchdog that restarts the engine';
+  @override
+  String get rootSupportBootHint =>
+      'After a reboot the app starts the engine itself, through su. The root manager still asks for consent the first time.';
+
+  @override
+  String get rootSupportDaemonHint =>
+      'A persistent notification; restarts the engine when it stops on its own. A stop you asked for stays stopped.';
+
+  @override
+  String get rootSupportStopFirst =>
+      'Stop the engine first: one run has one user, and files written as root stay root\'s.';
+
+  @override
+  String get rootSupportRiskTitle => 'Know this before turning it on';
+  @override
+  String get rootSupportRiskGuest =>
+      'Running as root means any code in the container (including commands the model writes) can change system files and app data. This is real privilege, not a sandbox.';
+
+  @override
+  String get rootSupportRiskFiles =>
+      'Files written as root are owned by root. If you later turn this off and launch as the app again, those files may be unreadable; reinstall the runtime or fix ownership.';
+
+  @override
+  String get rootSupportRiskBoot =>
+      'Boot start and the watchdog start the engine without you opening the app. The notification always shows it, and you can turn it off in the app at any time.';
+
+  @override
+  String get rootSupportTestTitle => 'Try one command';
+  @override
+  String get rootSupportTestHint =>
+      'Only available while root support is on. The command runs through su -c; its output and exit code show below and are written to the log.';
+
+  @override
+  String get rootSupportTestRun => 'Run';
+  @override
+  String get rootSupportTestRunning => 'Running…';
+  @override
+  String get rootSupportLogTitle => 'Recent root commands';
+  @override
+  String get rootSupportLogEmpty =>
+      'Nothing yet. Every su call the app makes is logged with a time and an exit code.';
+
+  @override
+  String get rootSupportOnboardingNote =>
+      'You can skip this whole step. To turn it on later, the same page is under Settings › Engine › Root support.';
+
+  @override
+  String get rootSupportSkip => 'Skip';
+  @override
+  String get rootSupportContinue => 'Continue';
+  @override
+  String get rootSupportChangeFailed => 'Could not save; try again';
+  @override
+  String get rootSupportSettingsTitle => 'Root support';
+  @override
+  String get rootSupportSettingsHint =>
+      'Optional: root inside the container, start at boot, watchdog. Off by default.';
+
 
   @override
   String get phoneRuntimeUpgradeBase =>

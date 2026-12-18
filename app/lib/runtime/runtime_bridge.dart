@@ -148,6 +148,68 @@ class RuntimeFailure {
   List<String> get culprits => {...suspects, ...recent}.toList();
 }
 
+/// Root support: one master switch and the three things it can turn on.
+class RootSupportStatus {
+  const RootSupportStatus({
+    this.enabled = false,
+    this.available = false,
+    this.suPath,
+    this.bootStart = false,
+    this.daemon = false,
+    this.rootGuest = false,
+  });
+
+  factory RootSupportStatus.fromMap(Object? value) {
+    if (value is! Map) return const RootSupportStatus();
+    return RootSupportStatus(
+      enabled: value['rootSupportEnabled'] == true,
+      available: value['rootSupportAvailable'] == true,
+      suPath: value['rootSupportSuPath'] as String?,
+      bootStart: value['rootSupportBootStart'] == true,
+      daemon: value['rootSupportDaemon'] == true,
+      rootGuest: value['rootSupportRootGuest'] == true,
+    );
+  }
+
+  final bool enabled;
+  final bool available;
+  final String? suPath;
+  final bool bootStart;
+  final bool daemon;
+  final bool rootGuest;
+
+  RootSupportStatus copyWith({
+    bool? enabled,
+    bool? available,
+    String? suPath,
+    bool? bootStart,
+    bool? daemon,
+    bool? rootGuest,
+  }) => RootSupportStatus(
+    enabled: enabled ?? this.enabled,
+    available: available ?? this.available,
+    suPath: suPath ?? this.suPath,
+    bootStart: bootStart ?? this.bootStart,
+    daemon: daemon ?? this.daemon,
+    rootGuest: rootGuest ?? this.rootGuest,
+  );
+}
+
+/// One `su -c` run started from the Root support page.
+class RootCommandResult {
+  const RootCommandResult({required this.exitCode, required this.output, required this.timedOut});
+
+  factory RootCommandResult.fromMap(Map<Object?, Object?> map) => RootCommandResult(
+    exitCode: (map['exitCode'] as num?)?.toInt() ?? -1,
+    output: map['output'] as String? ?? '',
+    timedOut: map['timedOut'] == true,
+  );
+
+  final int exitCode;
+  final String output;
+  final bool timedOut;
+}
+
 /// Snapshot of the native runtime (see docs/architecture.md, "RuntimeStatus").
 /// HarmonyOS's background grant, as its native side reports it. Android has none.
 class RuntimeBackgroundTask {
@@ -203,6 +265,10 @@ class RuntimeStatus {
     this.tawcEngineAvailable = false,
     this.tawcEngineActive = false,
     this.tawcRecoveryAvailable = false,
+    this.chrootEngineEnabled = false,
+    this.chrootEngineAvailable = false,
+    this.chrootEngineActive = false,
+    this.rootSupport = const RootSupportStatus(),
     this.currentExecutionMode,
     this.launchSelectedMode,
     this.launchSpawned = false,
@@ -285,9 +351,17 @@ class RuntimeStatus {
   final bool tawcEngineEnabled;
   final bool tawcEngineAvailable;
   final bool tawcEngineActive;
-
   /// Android can offer the opt-in launcher for the most recent PRoot failure.
   final bool tawcRecoveryAvailable;
+
+  /// The real chroot launch: it needs a root shell and runs the guest as uid 0.
+  final bool chrootEngineEnabled;
+  final bool chrootEngineAvailable;
+  final bool chrootEngineActive;
+
+  /// Root support: the opt-in switch and what it gates.
+  final RootSupportStatus rootSupport;
+
 
   /// Native process observation, never inferred from the saved direct preference.
   final String? currentExecutionMode;
@@ -328,6 +402,9 @@ class RuntimeStatus {
     'tawcEngineEnabled': tawcEngineEnabled,
     'tawcEngineAvailable': tawcEngineAvailable,
     'tawcEngineActive': tawcEngineActive,
+    'chrootEngineEnabled': chrootEngineEnabled,
+    'chrootEngineAvailable': chrootEngineAvailable,
+    'chrootEngineActive': chrootEngineActive,
     'currentExecutionMode': currentExecutionMode,
     'launchSelectedMode': launchSelectedMode,
     'launchSpawned': launchSpawned,
@@ -387,6 +464,10 @@ class RuntimeStatus {
     tawcEngineAvailable: map['tawcEngineAvailable'] == true,
     tawcEngineActive: map['tawcEngineActive'] == true,
     tawcRecoveryAvailable: map['tawcRecoveryAvailable'] == true,
+    chrootEngineEnabled: map['chrootEngineEnabled'] == true,
+    chrootEngineAvailable: map['chrootEngineAvailable'] == true,
+    chrootEngineActive: map['chrootEngineActive'] == true,
+    rootSupport: RootSupportStatus.fromMap(map['rootSupport']),
     currentExecutionMode: map['currentExecutionMode'] as String?,
     launchSelectedMode: map['launchSelectedMode'] as String?,
     launchSpawned: map['launchSpawned'] == true,
@@ -758,6 +839,29 @@ class RuntimeBridge {
   /// Takes effect on the next start; native code rejects changes while active.
   Future<void> setDirectEngine(bool enabled) => _methods.invokeMethod<void>('setDirectEngine', {'enabled': enabled});
   Future<void> setTawcEngine(bool enabled) => _methods.invokeMethod<void>('setTawcEngine', {'enabled': enabled});
+
+  Future<void> setChrootEngine(bool enabled) => _methods.invokeMethod<void>('setChrootEngine', {'enabled': enabled});
+
+  Future<void> setRootSupport({
+    required bool enabled,
+    required bool bootStart,
+    required bool daemon,
+    required bool rootGuest,
+  }) => _methods.invokeMethod<void>('setRootSupport', {
+    'enabled': enabled,
+    'bootStart': bootStart,
+    'daemon': daemon,
+    'rootGuest': rootGuest,
+  });
+
+  Future<RootCommandResult> runRootCommand(String command) async {
+    final map = await _methods.invokeMapMethod<Object?, Object?>('runRootCommand', {'command': command});
+    if (map == null) throw StateError('root command returned nothing');
+    return RootCommandResult.fromMap(map);
+  }
+
+  Future<List<String>> rootSupportLog() async =>
+      (await _methods.invokeListMethod<String>('rootSupportLog')) ?? const [];
 
   /// Output around the last failure, tokens masked.
   Future<List<String>> failureLog() async => (await _methods.invokeListMethod<String>('failureLog')) ?? const [];

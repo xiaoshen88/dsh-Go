@@ -6,6 +6,7 @@ import '../../runtime/runtime_bridge.dart';
 import '../../runtime/runtime_state.dart';
 import '../common/brief_notice.dart';
 import '../phone/trace/phone_trace_page.dart';
+import 'root_support_page.dart';
 import 'settings_widgets.dart';
 
 /// Direct launch (off by default) and tawcroot launch (on by default), at most one on; a
@@ -41,6 +42,20 @@ class _DirectEngineSettingsState extends ConsumerState<DirectEngineSettings> {
         !directFailed &&
         !fallback.startsWith('tawcroot');
     final tawcFailed = fallback == 'tawcrootFailed';
+    final chrootFailed = fallback == 'chrootFailed';
+    final chrootEnabled =
+        runtime.loaded && stopped && !_saving && (status.chrootEngineAvailable || status.chrootEngineEnabled);
+    final chrootHint = !status.chrootEngineAvailable
+        ? (fallback == 'chrootNoRoot' ? l10n.phoneChrootNoRoot : l10n.phoneChrootUnavailable)
+        : chrootFailed && !status.chrootEngineEnabled
+        ? l10n.phoneChrootFailedHint
+        : status.chrootEngineEnabled && fallback != null && fallback != 'safeRecovery'
+        ? l10n.phoneDirectCompatibleHint
+        : !stopped
+        ? l10n.phoneDirectStopFirst
+        : status.inSafeMode
+        ? l10n.phoneDirectSafeHint
+        : l10n.phoneChrootHint;
     final tawcEnabled =
         runtime.loaded && stopped && !_saving && (status.tawcEngineAvailable || status.tawcEngineEnabled);
     final tawcHint = !status.tawcEngineAvailable
@@ -93,6 +108,19 @@ class _DirectEngineSettingsState extends ConsumerState<DirectEngineSettings> {
           value: status.tawcEngineEnabled,
           onChanged: tawcEnabled ? _changeTawc : null,
         ),
+        SettingsSwitchTile(
+          title: l10n.phoneChrootEngine,
+          subtitle: chrootHint,
+          value: status.chrootEngineEnabled,
+          onChanged: chrootEnabled ? _changeChroot : null,
+        ),
+        SettingsTile(
+          title: l10n.rootSupportSettingsTitle,
+          subtitle: l10n.rootSupportSettingsHint,
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(builder: (_) => const RootSupportPage()),
+          ),
+        ),
       ],
     );
   }
@@ -101,6 +129,17 @@ class _DirectEngineSettingsState extends ConsumerState<DirectEngineSettings> {
     setState(() => _saving = true);
     try {
       await ref.read(runtimeBridgeProvider).setTawcEngine(value);
+    } catch (_) {
+      if (mounted) showBriefNotice(context, context.l10n.phoneDirectChangeFailed);
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  Future<void> _changeChroot(bool value) async {
+    setState(() => _saving = true);
+    try {
+      await ref.read(runtimeBridgeProvider).setChrootEngine(value);
     } catch (_) {
       if (mounted) showBriefNotice(context, context.l10n.phoneDirectChangeFailed);
     } finally {
