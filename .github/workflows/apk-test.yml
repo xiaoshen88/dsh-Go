@@ -158,6 +158,9 @@ jobs:
           version=$(python3 -c 'import json; print(json.load(open("runtime/tawcroot/source.json"))["ndkVersion"])')
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$version"
           printf 'ANDROID_NDK_HOME=%s\n' "$ANDROID_HOME/ndk/$version" >> "$GITHUB_ENV"
+      - name: Fixed signing key
+        run: |
+          printf 'storePassword=dsh123456\nkeyPassword=dsh123456\nkeyAlias=dsh\nstoreFile=%s\n' "$GITHUB_WORKSPACE/app/android/dsh-test-key.jks" > app/android/key.properties
       # --no-companion: the licensed companion pack stays out of the repository,
       # and this build is for testing the app itself.
       - name: Build APK
