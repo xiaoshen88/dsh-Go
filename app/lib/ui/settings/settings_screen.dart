@@ -65,6 +65,7 @@ import 'appearance/appearance_page.dart';
 import 'background_guide_page.dart';
 import 'chat_text_size_tile.dart';
 import 'diagnostics_page.dart';
+import 'root_access_page.dart';
 import 'interface_page.dart';
 import 'language_tile.dart';
 import 'linux_environment_page.dart';
@@ -370,6 +371,12 @@ class SettingsScreen extends ConsumerWidget {
               spot: SettingsIndex.entry(SettingsPageId.engineParams),
               value: Text(hostName),
               onTap: () => _push(context, const EngineSettingsHubPage()),
+            ),
+            SettingsTile(
+              icon: AppIcons.redacted,
+              tint: SettingsHues.hosts,
+              spot: SettingsIndex.entry(SettingsPageId.rootAccess),
+              onTap: () => _push(context, const RootAccessPage()),
             ),
           ],
         ),

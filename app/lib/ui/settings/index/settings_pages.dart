@@ -41,6 +41,7 @@ import '../privacy_page.dart';
 import '../linux_environment_page.dart';
 import '../reply_prefs_page.dart';
 import '../settings_screen.dart';
+import '../root_access_page.dart';
 import '../system_access_page.dart';
 import '../../companion/companion_voice_page.dart';
 import '../voice_settings_page.dart';
@@ -77,6 +78,7 @@ Widget settingsPage(SettingsPageId id, {String? sessionId}) => switch (id) {
   SettingsPageId.models => const ProvidersPage(),
   SettingsPageId.agentChannels => const ModelChannelsPage(),
   SettingsPageId.engineParams => const EngineSettingsHubPage(),
+  SettingsPageId.rootAccess => const RootAccessPage(),
   SettingsPageId.subagent => const SubagentSettingsPage(),
   SettingsPageId.agentLoop => const AgentLoopSettingsPage(),
   SettingsPageId.shell => const ShellSettingsPage(),

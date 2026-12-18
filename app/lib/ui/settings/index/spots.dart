@@ -101,6 +101,7 @@ enum SettingsPageId {
   engine,
   remote,
   engineParams,
+  rootAccess,
   subagent,
   agentLoop,
   shell,
@@ -640,6 +641,13 @@ final _pages = <SettingsPageMeta>[
     group: _hosts,
     keywords: (l) => l.searchKwEngineParams,
     links: const ['engine-settings'],
+  ),
+  SettingsPageMeta(
+    SettingsPageId.rootAccess,
+    title: (l) => l.phoneRootAccess,
+    group: _hosts,
+    keywords: (l) => l.phoneRootAccess,
+    links: const ['root-access'],
   ),
   SettingsPageMeta(
     SettingsPageId.subagent,
