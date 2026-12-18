@@ -21677,6 +21677,7 @@ class L10nEs extends L10n {
 
   @override
   String get phoneIosNeedsSetup =>
+      'El ejecutor no está listo; revisa el motor local y la configuración de desarrollador.';
 
   @override
   String get phoneRootAccess => 'Acceso root';
@@ -21695,7 +21696,6 @@ class L10nEs extends L10n {
 
   @override
   String get phoneRootNoSu => 'No se encontró su';
-      'El ejecutor no está listo; revisa el motor local y la configuración de desarrollador.';
 
   @override
   String get phoneTaskResultReady => 'Tarea completada · Ver resultado';
