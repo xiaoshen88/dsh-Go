@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
+import '../../runtime/runtime_bridge.dart';
 import '../../state/engine_settings_state.dart';
 import '../../state/plugin_config/plugin_config_state.dart';
 import '../../state/plugins_state.dart';
@@ -25,14 +26,32 @@ import 'runtime_settings_pages.dart';
 import 'schema_fields.dart';
 import 'subagent_settings_page.dart';
 
-class EngineSettingsHubPage extends ConsumerWidget {
+class EngineSettingsHubPage extends ConsumerStatefulWidget {
   const EngineSettingsHubPage({super.key});
-
+  @override
+  ConsumerState<EngineSettingsHubPage> createState() => _EngineSettingsHubPageState();
+}
+class _EngineSettingsHubPageState extends ConsumerState<EngineSettingsHubPage> {
+  bool _probing = false;
+  RootProbeResult? _probe;
   void _open(BuildContext context, Widget page) =>
       Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
-
+  Future<void> _runProbe() async {
+    setState(() => _probing = true);
+    RootProbeResult? result;
+    try {
+      result = await ref.read(runtimeBridgeProvider).probeRoot();
+    } catch (_) {
+      result = null;
+    }
+    if (!mounted) return;
+    setState(() {
+      _probing = false;
+      _probe = result;
+    });
+  }
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
     final async = ref.watch(engineSettingsProvider);
     final settings = async.value;
@@ -52,6 +71,21 @@ class EngineSettingsHubPage extends ConsumerWidget {
     final config = settings == null ? null : ref.watch(pluginConfigProvider).value;
     final plugins = pluginConfigEntries(config);
     final bundles = ref.watch(installedPluginsProvider.select((s) => s.value));
+    final probe = _probe;
+    final probeVersion = probe?.version?.split(' ').take(2).join(' ');
+    final probeSubtitle = <String>[
+      _probing
+          ? l10n.phoneRootChecking
+          : probe == null
+          ? l10n.phoneRootTapCheck
+          : !probe.available
+          ? l10n.phoneRootNoSu
+          : probe.granted
+          ? l10n.phoneRootGranted
+          : l10n.phoneRootDenied,
+      if (!_probing && probe?.manager != null) probe!.manager!,
+      if (!_probing && probeVersion != null) probeVersion,
+    ].join(' · ');
     final rows = <(IconData, SettingsPageId, String?, Widget)>[
       (
         AppIcons.subagents,
@@ -129,6 +163,21 @@ class EngineSettingsHubPage extends ConsumerWidget {
                     ),
                   ),
                 ),
+            ],
+          ),
+          sw.SettingsSection(
+            title: l10n.phoneRootAccess,
+            children: [
+              sw.SettingsTile(
+                icon: AppIcons.redacted,
+                tinted: false,
+                title: l10n.phoneRootAccess,
+                subtitle: probeSubtitle,
+                trailing: _probing
+                    ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
+                    : null,
+                onTap: _probing ? null : _runProbe,
+              ),
             ],
           ),
         ],
