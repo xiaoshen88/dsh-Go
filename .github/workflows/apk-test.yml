@@ -92,7 +92,7 @@ jobs:
           # ABI directory itself has to be recreated: check_runtime_bundle reads
           # runtime/out/<abi>/assets/runtime/manifest.json.
           mkdir -p "runtime/out/${{ inputs.flavor == 'x64' && 'x86_64' || 'arm64-v8a' }}"
-          cp -a /tmp/runtime/. "runtime/out/${{ inputs.flavor == 'x64' && 'x86_64' || 'arm64-v8a' }}/"
+          src=$(ls -d /tmp/runtime/*/ 2>/dev/null | head -1); cp -a "${src:-/tmp/runtime/}." "runtime/out/${{ inputs.flavor == 'x64' && 'x86_64' || 'arm64-v8a' }}/"
           ls -la "runtime/out/${{ inputs.flavor == 'x64' && 'x86_64' || 'arm64-v8a' }}"
       - name: Build the runtime
         if: steps.pick.outputs.source != 'artifact'
