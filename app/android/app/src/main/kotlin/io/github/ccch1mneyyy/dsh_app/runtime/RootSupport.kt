@@ -137,7 +137,7 @@ object RootSupport {
         if (!file.isFile) emptyList() else file.readLines().takeLast(limit * 2)
     }.getOrDefault(emptyList())
 
-    private val PROBE_SCRIPT = "u=$(id -u 2>/dev/null); echo uid=$u; if command -v ksud >/dev/null 2>&1; then echo manager=KernelSU; echo version=$(ksud -V 2>/dev/null | head -1); elif command -v magisk >/dev/null 2>&1; then echo manager=Magisk; echo version=$(magisk -V 2>/dev/null | head -1); elif command -v apd >/dev/null 2>&1; then echo manager=APatch; echo version=$(apd -V 2>/dev/null | head -1); else echo manager=unknown; fi"
+    private val PROBE_SCRIPT = "u=\$(id -u 2>/dev/null); echo uid=\$u; if command -v ksud >/dev/null 2>&1; then echo manager=KernelSU; echo version=\$(ksud -V 2>/dev/null | head -1); elif command -v magisk >/dev/null 2>&1; then echo manager=Magisk; echo version=\$(magisk -V 2>/dev/null | head -1); elif command -v apd >/dev/null 2>&1; then echo manager=APatch; echo version=\$(apd -V 2>/dev/null | head -1); else echo manager=unknown; fi"
 
     private val MANAGER_PACKAGES = listOf(
         "me.weishu.kernelsu" to "KernelSU",
