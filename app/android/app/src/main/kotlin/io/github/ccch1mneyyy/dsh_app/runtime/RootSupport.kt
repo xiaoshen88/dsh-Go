@@ -122,6 +122,15 @@ object RootSupport {
         return Output(code, text.toString(), timedOut = false)
     }
 
+    fun startShell(context: Context, command: String): Process? {
+        if (!isEnabled(context)) return null
+        val su = suPath() ?: return null
+        return try {
+            ProcessBuilder(su, "-c", command).start()
+        } catch (e: Exception) {
+            null
+        }
+    }
     /** One line per run, appended; failures to write are ignored (it is a convenience, not a gate). */
     private fun audit(context: Context, command: String, exitCode: Int) {
         runCatching {

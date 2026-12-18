@@ -31,7 +31,7 @@ internal class ShellRootBackend(private val context: Context) {
         val jobId = values["jobId"] as? String
         return when (op) {
             "probe" -> {
-                val out = runOnce(su, "id -u", 15_000)?.first?.trim()
+                val out = RootSupport.runCommand(context, "id -u", 15_000)?.text?.trim()
                 if (out == "0") shellBundle(mapOf(
                     "ok" to true, "uid" to 0,
                     "revision" to ShellProtocol.REVISION, "instance" to instance,
@@ -56,25 +56,7 @@ internal class ShellRootBackend(private val context: Context) {
             else -> shellBundle(ShellProtocol.failure("invalidArguments"))
         }
     }
-    private fun runOnce(su: String, command: String, timeoutMs: Long): Pair<String, Int?>? {
-        val process = runCatching { ProcessBuilder(su, "-c", command).redirectErrorStream(true).start() }.getOrNull() ?: return null
-        val text = StringBuilder()
-        val reader = Thread {
-            runCatching { process.inputStream.bufferedReader().use { r ->
-                val buffer = CharArray(2048)
-                while (true) {
-                    val n = r.read(buffer)
-                    if (n <= 0) break
-                    if (text.length < 4096) text.append(buffer, 0, n)
-                }
-            } }
-        }.apply { isDaemon = true; start() }
-        val finished = process.waitFor(timeoutMs, TimeUnit.MILLISECONDS)
-        if (!finished) process.destroyForcibly()
-        reader.join(1_000)
-        return text.toString() to (if (finished) process.exitValue() else null)
-    }
-    private inner class RootJob(val id: String, private val su: String, private val command: String, private val timeoutMs: Long) {
+private inner class RootJob(val id: String, private val su: String, private val command: String, private val timeoutMs: Long) {
         private val stdout = StringBuilder()
         private val stderr = StringBuilder()
         private val stopped = AtomicBoolean(false)
@@ -90,7 +72,7 @@ internal class ShellRootBackend(private val context: Context) {
             Thread({
                 var proc: Process? = null
                 try {
-                    proc = ProcessBuilder(su, "-c", command).start()
+                    proc = RootSupport.startShell(context, command) ?: throw IllegalStateException("rootUnavailable")
                     process = proc
                     started = true
                     if (stopped.get()) { proc.destroyForcibly(); cancelled = true; done = true; return@Thread }
