@@ -19989,22 +19989,19 @@ class L10nJa extends L10n {
 
   @override
   String get phoneChrootEngine => 'chroot（真の root）起動';
+
   @override
   String get phoneChrootHint =>
       '既定ではオフ、変更は次回起動時に反映され、「直接起動」「tawcroot 高速起動」とは排他です。システム root（Magisk / KernelSU / APatch）の chroot で PRoot の代わりにローカルエンジンを動かします。ptrace もパス変換もなく、起動は最速で、apt やパッケージ導入もよりネイティブに近くなります。代わりにコンテナ内のプロセスは uid 0 で動き、アプリのサンドボックスには収まりません。起動に失敗すると自動で互換起動に戻ります。';
 
   @override
-  String get phoneChrootFailedHint =>
-      'この端末では chroot が起動できなかったため、互換起動に切り替えました。エンジンを停止してから入れ直して再試行してください。';
+  String get phoneChrootFailedHint => 'この端末では chroot が起動できなかったため、互換起動に切り替えました。エンジンを停止してから入れ直して再試行してください。';
 
   @override
-  String get phoneChrootUnavailable =>
-      'この端末には使える root がありません（su が見つからない）、または Android 8 未満です。';
+  String get phoneChrootUnavailable => 'この端末には使える root がありません（su が見つからない）、または Android 8 未満です。';
 
   @override
-  String get phoneChrootNoRoot =>
-      'su が見つかりません。chroot には Magisk / KernelSU / APatch の root 許可が必要です。';
-
+  String get phoneChrootNoRoot => 'su が見つかりません。chroot には Magisk / KernelSU / APatch の root 許可が必要です。';
 
   @override
   String get phoneLaunchTawcroot => 'tawcroot';
@@ -25720,6 +25717,7 @@ class L10nJa extends L10n {
 
   @override
   String get rootSupportTitle => 'Root サポート（任意）';
+
   @override
   String get rootSupportIntro =>
       'DSH Go は通常 root を必要としません。このページは任意の高度な機能です。オンにしたときだけ、アプリは su で root として次の 3 つを行います。既定では全てオフで、オフの間は今までと同じ動作です。';
@@ -25730,39 +25728,38 @@ class L10nJa extends L10n {
   }
 
   @override
-  String get rootSupportNoSu =>
-      'この端末には root シェル（su）が見つかりません。すべてのスイッチが使えなくなり、アプリは root 取得を試みません。';
+  String get rootSupportNoSu => 'この端末には root シェル（su）が見つかりません。すべてのスイッチが使えなくなり、アプリは root 取得を試みません。';
 
   @override
   String get rootSupportMaster => 'Root サポートを有効にする';
+
   @override
-  String get rootSupportMasterHint =>
-      'マスタースイッチ。オフの間は下の 3 つは一切有効にならず、アプリは su を呼びません。';
+  String get rootSupportMasterHint => 'マスタースイッチ。オフの間は下の 3 つは一切有効にならず、アプリは su を呼びません。';
 
   @override
   String get rootSupportGuest => 'コンテナ内で root として実行';
+
   @override
-  String get rootSupportGuestHint =>
-      'chroot コンテナ内の DSH とその実行コマンドは root になります。chroot 起動にのみ有効です。';
+  String get rootSupportGuestHint => 'chroot コンテナ内の DSH とその実行コマンドは root になります。chroot 起動にのみ有効です。';
 
   @override
   String get rootSupportBoot => '起動時にエンジンを自動起動';
+
   @override
   String get rootSupportDaemon => 'エンジンを自動で再起動する見守りサービス';
-  @override
-  String get rootSupportBootHint =>
-      '再起動後、アプリ自身が su でエンジンを起動します。初回は root マネージャーの許可確認が出ます。';
 
   @override
-  String get rootSupportDaemonHint =>
-      '常駐通知で、エンジンが自分で停止したときに再起動します。手動で停止した場合は再起動しません。';
+  String get rootSupportBootHint => '再起動後、アプリ自身が su でエンジンを起動します。初回は root マネージャーの許可確認が出ます。';
 
   @override
-  String get rootSupportStopFirst =>
-      '先にエンジンを停止してください：1 回の実行に使えるユーザーは 1 つで、root が書いたファイルの所有者は root のままです。';
+  String get rootSupportDaemonHint => '常駐通知で、エンジンが自分で停止したときに再起動します。手動で停止した場合は再起動しません。';
+
+  @override
+  String get rootSupportStopFirst => '先にエンジンを停止してください：1 回の実行に使えるユーザーは 1 つで、root が書いたファイルの所有者は root のままです。';
 
   @override
   String get rootSupportRiskTitle => 'オンにする前に確認してください';
+
   @override
   String get rootSupportRiskGuest =>
       'root で動くということは、コンテナ内のあらゆるコード（モデルが書いたコマンドを含む）がシステムファイルやアプリデータを書き換えられるということです。これは本物の特権で、サンドボックスではありません。';
@@ -25772,39 +25769,43 @@ class L10nJa extends L10n {
       'root として書いたファイルの所有者は root です。あとでこれをオフにしてアプリとして起動すると、それらのファイルが読めないことがあります。ランタイムを再インストールするか所有者を直してください。';
 
   @override
-  String get rootSupportRiskBoot =>
-      '起動時自動開始と見守りサービスは、アプリを開かなくてもエンジンを起動します。通知に常に表示され、アプリからいつでもオフにできます。';
+  String get rootSupportRiskBoot => '起動時自動開始と見守りサービスは、アプリを開かなくてもエンジンを起動します。通知に常に表示され、アプリからいつでもオフにできます。';
 
   @override
   String get rootSupportTestTitle => 'コマンドを 1 つ試す';
+
   @override
-  String get rootSupportTestHint =>
-      'Root サポートがオンのときのみ使えます。コマンドは su -c で実行され、出力と終了コードが下に表示され、ログにも書かれます。';
+  String get rootSupportTestHint => 'Root サポートがオンのときのみ使えます。コマンドは su -c で実行され、出力と終了コードが下に表示され、ログにも書かれます。';
 
   @override
   String get rootSupportTestRun => '実行';
+
   @override
   String get rootSupportTestRunning => '実行中…';
+
   @override
   String get rootSupportLogTitle => '最近の root コマンド';
+
   @override
   String get rootSupportLogEmpty => 'まだありません。アプリが su を呼ぶたびに時刻と終了コードが記録されます。';
+
   @override
-  String get rootSupportOnboardingNote =>
-      'このステップはまるごとスキップできます。あとでオンにするには、設定 › エンジン › Root サポートから同じページを開けます。';
+  String get rootSupportOnboardingNote => 'このステップはまるごとスキップできます。あとでオンにするには、設定 › エンジン › Root サポートから同じページを開けます。';
 
   @override
   String get rootSupportSkip => 'スキップ';
+
   @override
   String get rootSupportContinue => '続ける';
+
   @override
   String get rootSupportChangeFailed => '保存できませんでした。もう一度試してください';
+
   @override
   String get rootSupportSettingsTitle => 'Root サポート';
-  @override
-  String get rootSupportSettingsHint =>
-      '任意：コンテナ内 root、起動時の自動起動、見守りサービス。既定ではオフ。';
 
+  @override
+  String get rootSupportSettingsHint => '任意：コンテナ内 root、起動時の自動起動、見守りサービス。既定ではオフ。';
 
   @override
   String get phoneRuntimeUpgradeBase =>
