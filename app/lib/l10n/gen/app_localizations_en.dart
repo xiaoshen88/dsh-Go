@@ -21402,6 +21402,24 @@ class L10nEn extends L10n {
   String get phoneIosNeedsSetup => 'Runner not ready. Verify the local engine and developer setup.';
 
   @override
+  String get phoneRootAccess => 'Root access';
+
+  @override
+  String get phoneRootTapCheck => 'Tap to check';
+
+  @override
+  String get phoneRootChecking => 'Checking…';
+
+  @override
+  String get phoneRootGranted => 'Granted';
+
+  @override
+  String get phoneRootDenied => 'Not granted';
+
+  @override
+  String get phoneRootNoSu => 'No su found';
+
+  @override
   String get phoneTaskResultReady => 'Task complete · View result';
 
   @override

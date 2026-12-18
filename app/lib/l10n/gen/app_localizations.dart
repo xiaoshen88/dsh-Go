@@ -37540,6 +37540,36 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'运行器未就绪，请检查本机引擎和开发者环境配置。'**
   String get phoneIosNeedsSetup;
+  /// No description provided for @phoneRootAccess.
+  ///
+  /// In zh, this message translates to:
+  /// **'Root 权限'**
+  String get phoneRootAccess;
+  /// No description provided for @phoneRootTapCheck.
+  ///
+  /// In zh, this message translates to:
+  /// **'点击检测'**
+  String get phoneRootTapCheck;
+  /// No description provided for @phoneRootChecking.
+  ///
+  /// In zh, this message translates to:
+  /// **'检测中…'**
+  String get phoneRootChecking;
+  /// No description provided for @phoneRootGranted.
+  ///
+  /// In zh, this message translates to:
+  /// **'已授权'**
+  String get phoneRootGranted;
+  /// No description provided for @phoneRootDenied.
+  ///
+  /// In zh, this message translates to:
+  /// **'未授权'**
+  String get phoneRootDenied;
+  /// No description provided for @phoneRootNoSu.
+  ///
+  /// In zh, this message translates to:
+  /// **'未找到 su'**
+  String get phoneRootNoSu;
 
   /// No description provided for @phoneTaskResultReady.
   ///

@@ -22236,6 +22236,24 @@ class L10nRu extends L10n {
   String get phoneIosNeedsSetup => 'Исполнитель не готов — проверьте локальный движок и настройки среды разработчика.';
 
   @override
+  String get phoneRootAccess => 'Root-доступ';
+
+  @override
+  String get phoneRootTapCheck => 'Нажмите для проверки';
+
+  @override
+  String get phoneRootChecking => 'Проверка…';
+
+  @override
+  String get phoneRootGranted => 'Разрешено';
+
+  @override
+  String get phoneRootDenied => 'Не разрешено';
+
+  @override
+  String get phoneRootNoSu => 'su не найден';
+
+  @override
   String get phoneTaskResultReady => 'Задача выполнена · Посмотреть результат';
 
   @override

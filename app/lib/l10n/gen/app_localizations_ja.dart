@@ -20495,6 +20495,24 @@ class L10nJa extends L10n {
   String get phoneIosNeedsSetup => 'ランナーの準備ができていません。ローカルエンジンと開発者環境の設定を確認してください。';
 
   @override
+  String get phoneRootAccess => 'Root 権限';
+
+  @override
+  String get phoneRootTapCheck => 'タップして確認';
+
+  @override
+  String get phoneRootChecking => '確認中…';
+
+  @override
+  String get phoneRootGranted => '許可済み';
+
+  @override
+  String get phoneRootDenied => '未許可';
+
+  @override
+  String get phoneRootNoSu => 'su が見つかりません';
+
+  @override
   String get phoneTaskResultReady => 'タスク完了 · 結果を見る';
 
   @override

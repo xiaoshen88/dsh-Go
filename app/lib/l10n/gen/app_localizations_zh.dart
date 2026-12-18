@@ -20432,6 +20432,24 @@ class L10nZh extends L10n {
   String get phoneIosNeedsSetup => '运行器未就绪，请检查本机引擎和开发者环境配置。';
 
   @override
+  String get phoneRootAccess => 'Root 权限';
+
+  @override
+  String get phoneRootTapCheck => '点击检测';
+
+  @override
+  String get phoneRootChecking => '检测中…';
+
+  @override
+  String get phoneRootGranted => '已授权';
+
+  @override
+  String get phoneRootDenied => '未授权';
+
+  @override
+  String get phoneRootNoSu => '未找到 su';
+
+  @override
   String get phoneTaskResultReady => '任务完成 · 查看结果';
 
   @override

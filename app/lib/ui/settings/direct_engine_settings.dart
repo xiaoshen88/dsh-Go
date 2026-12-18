@@ -20,6 +20,22 @@ class DirectEngineSettings extends ConsumerStatefulWidget {
 
 class _DirectEngineSettingsState extends ConsumerState<DirectEngineSettings> {
   bool _saving = false;
+  bool _probing = false;
+  RootProbeResult? _probe;
+  Future<void> _runProbe() async {
+    setState(() => _probing = true);
+    RootProbeResult? result;
+    try {
+      result = await ref.read(runtimeBridgeProvider).probeRoot();
+    } catch (_) {
+      result = null;
+    }
+    if (!mounted) return;
+    setState(() {
+      _probing = false;
+      _probe = result;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -80,7 +96,21 @@ class _DirectEngineSettingsState extends ConsumerState<DirectEngineSettings> {
         : status.inSafeMode
         ? l10n.phoneDirectSafeHint
         : l10n.phoneDirectHint;
-
+    final probe = _probe;
+    final probeVersion = probe?.version?.split(' ').take(2).join(' ');
+    final probeSubtitle = <String>[
+      _probing
+          ? l10n.phoneRootChecking
+          : probe == null
+          ? l10n.phoneRootTapCheck
+          : !probe.available
+          ? l10n.phoneRootNoSu
+          : probe.granted
+          ? l10n.phoneRootGranted
+          : l10n.phoneRootDenied,
+      if (!_probing && probe?.manager != null) probe!.manager!,
+      if (!_probing && probeVersion != null) probeVersion,
+    ].join(' · ');
     return SettingsSection(
       title: l10n.phoneDeveloperOptions,
       children: [
@@ -113,6 +143,14 @@ class _DirectEngineSettingsState extends ConsumerState<DirectEngineSettings> {
           subtitle: chrootHint,
           value: status.chrootEngineEnabled,
           onChanged: chrootEnabled ? _changeChroot : null,
+        ),
+        SettingsTile(
+          title: l10n.phoneRootAccess,
+          subtitle: probeSubtitle,
+          trailing: _probing
+              ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
+              : null,
+          onTap: _probing ? null : _runProbe,
         ),
         SettingsTile(
           title: l10n.rootSupportSettingsTitle,

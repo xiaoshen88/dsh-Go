@@ -325,6 +325,10 @@ class RuntimePlugin :
                     }, "dsh-root-command").start()
                 }
             }
+            "probeRoot" -> Thread({
+                val reply = RootSupport.probe(appContext)
+                Handler(Looper.getMainLooper()).post { result.success(reply) }
+            }, "dsh-root-probe").start()
             "rootSupportLog" -> result.success(RootSupport.recentCommands(appContext))
             "failureLog" -> result.success(ensureController().failureLog())
             "batteryExempt" -> {

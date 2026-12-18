@@ -210,6 +210,34 @@ class RootCommandResult {
   final bool timedOut;
 }
 
+class RootProbeResult {
+  const RootProbeResult({
+    this.available = false,
+    this.granted = false,
+    this.uid = -1,
+    this.manager,
+    this.version,
+    this.suPath,
+  });
+  factory RootProbeResult.fromMap(Object? value) {
+    if (value is! Map) return const RootProbeResult();
+    return RootProbeResult(
+      available: value['available'] == true,
+      granted: value['granted'] == true,
+      uid: (value['uid'] as num?)?.toInt() ?? -1,
+      manager: value['manager'] as String?,
+      version: value['version'] as String?,
+      suPath: value['suPath'] as String?,
+    );
+  }
+  final bool available;
+  final bool granted;
+  final int uid;
+  final String? manager;
+  final String? version;
+  final String? suPath;
+}
+
 /// Snapshot of the native runtime (see docs/architecture.md, "RuntimeStatus").
 /// HarmonyOS's background grant, as its native side reports it. Android has none.
 class RuntimeBackgroundTask {
@@ -862,6 +890,8 @@ class RuntimeBridge {
 
   Future<List<String>> rootSupportLog() async =>
       (await _methods.invokeListMethod<String>('rootSupportLog')) ?? const [];
+  Future<RootProbeResult> probeRoot() async =>
+      RootProbeResult.fromMap(await _methods.invokeMapMethod<Object?, Object?>('probeRoot'));
 
   /// Output around the last failure, tokens masked.
   Future<List<String>> failureLog() async => (await _methods.invokeListMethod<String>('failureLog')) ?? const [];

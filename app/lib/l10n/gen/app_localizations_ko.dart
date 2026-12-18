@@ -20531,6 +20531,24 @@ class L10nKo extends L10n {
   String get phoneIosNeedsSetup => '러너가 준비되지 않았어요. 로컬 엔진과 개발자 환경 설정을 확인해 주세요.';
 
   @override
+  String get phoneRootAccess => 'Root 권한';
+
+  @override
+  String get phoneRootTapCheck => '탭하여 확인';
+
+  @override
+  String get phoneRootChecking => '확인 중…';
+
+  @override
+  String get phoneRootGranted => '허용됨';
+
+  @override
+  String get phoneRootDenied => '허용되지 않음';
+
+  @override
+  String get phoneRootNoSu => 'su를 찾지 못했습니다';
+
+  @override
   String get phoneTaskResultReady => '작업 완료 · 결과 보기';
 
   @override

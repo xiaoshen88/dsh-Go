@@ -136,4 +136,74 @@ object RootSupport {
         val file = File(context.applicationContext.filesDir, LOG)
         if (!file.isFile) emptyList() else file.readLines().takeLast(limit * 2)
     }.getOrDefault(emptyList())
+
+    private val PROBE_SCRIPT = "u=$(id -u 2>/dev/null); echo uid=$u; if command -v ksud >/dev/null 2>&1; then echo manager=KernelSU; echo version=$(ksud -V 2>/dev/null | head -1); elif command -v magisk >/dev/null 2>&1; then echo manager=Magisk; echo version=$(magisk -V 2>/dev/null | head -1); elif command -v apd >/dev/null 2>&1; then echo manager=APatch; echo version=$(apd -V 2>/dev/null | head -1); else echo manager=unknown; fi"
+
+    private val MANAGER_PACKAGES = listOf(
+        "me.weishu.kernelsu" to "KernelSU",
+        "com.rifsxd.ksunext" to "KernelSU Next",
+        "com.sukisu.ultra" to "SukiSU",
+        "com.topjohnwu.magisk" to "Magisk",
+        "io.github.huskydg.magisk" to "Magisk Kitsune",
+        "me.bmax.apatch" to "APatch",
+    )
+
+    private fun installedManager(context: Context): String? {
+        val pm = context.applicationContext.packageManager
+        return MANAGER_PACKAGES.firstOrNull { (pkg, _) ->
+            runCatching { pm.getPackageInfo(pkg, 0) }.isSuccess
+        }?.second
+    }
+
+    fun probe(context: Context): Map<String, Any?> = synchronized(this) {
+        val su = suPath()
+        val result = mutableMapOf<String, Any?>(
+            "suPath" to su,
+            "available" to (su != null),
+            "granted" to false,
+            "uid" to -1,
+            "manager" to installedManager(context),
+            "version" to null,
+            "output" to "",
+        )
+        if (su == null) return result
+        val process = try {
+            ProcessBuilder(su, "-c", PROBE_SCRIPT).redirectErrorStream(true).start()
+        } catch (e: Exception) {
+            result["output"] = e.message ?: e::class.java.simpleName
+            return result
+        }
+        val text = StringBuilder()
+        val reader = Thread {
+            runCatching { process.inputStream.bufferedReader().use { r -> text.append(r.readText()) } }
+        }.apply { isDaemon = true; start() }
+        val finished = process.waitFor(25_000, TimeUnit.MILLISECONDS)
+        if (!finished) {
+            process.destroyForcibly()
+            reader.join(1_000)
+            result["output"] = text.toString()
+            return result
+        }
+        reader.join(2_000)
+        val out = text.toString()
+        result["output"] = out
+        var manager: String? = null
+        var version: String? = null
+        for (line in out.lineSequence()) {
+            val at = line.indexOf('=')
+            if (at < 0) continue
+            val key = line.substring(0, at).trim()
+            val value = line.substring(at + 1).trim()
+            when (key) {
+                "uid" -> result["uid"] = value.toIntOrNull() ?: -1
+                "manager" -> manager = value.takeIf { it.isNotBlank() && it != "unknown" }
+                "version" -> version = value.takeIf { it.isNotBlank() }
+            }
+        }
+        result["granted"] = (result["uid"] as Int) == 0
+        if (manager != null) result["manager"] = manager
+        if (version != null) result["version"] = version
+        if (result["granted"] == true) audit(context, "probe: $PROBE_SCRIPT", 0)
+        result
+    }
 }

@@ -21677,6 +21677,24 @@ class L10nEs extends L10n {
 
   @override
   String get phoneIosNeedsSetup =>
+
+  @override
+  String get phoneRootAccess => 'Acceso root';
+
+  @override
+  String get phoneRootTapCheck => 'Toca para comprobar';
+
+  @override
+  String get phoneRootChecking => 'Comprobando…';
+
+  @override
+  String get phoneRootGranted => 'Concedido';
+
+  @override
+  String get phoneRootDenied => 'No concedido';
+
+  @override
+  String get phoneRootNoSu => 'No se encontró su';
       'El ejecutor no está listo; revisa el motor local y la configuración de desarrollador.';
 
   @override
