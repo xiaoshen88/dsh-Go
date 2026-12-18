@@ -57,7 +57,7 @@ jobs:
           ABI: ${{ inputs.flavor == 'x64' && 'x86_64' || 'arm64-v8a' }}
         run: |
           set -euo pipefail
-          want="runtime-$ABI"
+          want="runtime-out-${{ inputs.flavor }}"
           # Newest successful runs on this branch, excluding this one. Matching the exact
           # commit would almost never hit: any commit touching this workflow (its own fix,
           # a rebase) changes the sha while the runtime bytes stay identical — it depends
