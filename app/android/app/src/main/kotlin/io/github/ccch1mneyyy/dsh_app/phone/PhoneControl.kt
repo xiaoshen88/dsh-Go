@@ -1512,6 +1512,7 @@ class PhoneControl private constructor(private val app: Context) : PhoneEnv, Con
     override fun androidShell(): PhoneShellExecutor = PhoneShellExecutor { ownerId, command, timeoutMs, live, confirm ->
         shell.execute(ownerId, command, timeoutMs, live, confirm)
     }
+    override fun rootShellReady(): Boolean = shell.rootReadyForTool()
 
     override fun zone(): ZoneId = ZoneId.systemDefault()
 
