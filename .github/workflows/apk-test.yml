@@ -22,7 +22,7 @@ on:
         default: arm64
 
 permissions:
-  contents: read
+  contents: write
   actions: read
 
 concurrency:
@@ -171,4 +171,10 @@ jobs:
           path: app/build/app/outputs/flutter-apk/*.apk
           retention-days: 14
           if-no-files-found: error
+      - name: Publish APK to a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="apk-${{ inputs.flavor }}-${GITHUB_RUN_ID}"
+          gh release create "$tag" app/build/app/outputs/flutter-apk/*.apk -t "$tag" -n "dsh-go ${GITHUB_SHA:0:7}"
 
