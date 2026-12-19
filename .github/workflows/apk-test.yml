@@ -13,6 +13,12 @@
 name: Build APK (test)
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - 'tooling/**'
+      - '.github/workflows/apk-test.yml'
   workflow_dispatch:
     inputs:
       flavor:
@@ -31,6 +37,7 @@ concurrency:
 
 env:
   FLUTTER_VERSION: 3.47.7
+  FLAVOR: ${{ inputs.flavor || 'arm64' }}
   GRADLE_VERSION: 9.3.1
   TZ: Asia/Shanghai
 
@@ -54,10 +61,10 @@ jobs:
         id: pick
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          ABI: ${{ inputs.flavor == 'x64' && 'x86_64' || 'arm64-v8a' }}
+          ABI: ${{ env.FLAVOR == 'x64' && 'x86_64' || 'arm64-v8a' }}
         run: |
           set -euo pipefail
-          want="runtime-out-${{ inputs.flavor }}"
+          want="runtime-out-${{ env.FLAVOR }}"
           # Newest successful runs on this branch, excluding this one. Matching the exact
           # commit would almost never hit: any commit touching this workflow (its own fix,
           # a rebase) changes the sha while the runtime bytes stay identical — it depends
@@ -91,17 +98,17 @@ jobs:
           # The Runtime workflow uploads runtime/out/<abi> as that tree's contents, so the
           # ABI directory itself has to be recreated: check_runtime_bundle reads
           # runtime/out/<abi>/assets/runtime/manifest.json.
-          mkdir -p "runtime/out/${{ inputs.flavor == 'x64' && 'x86_64' || 'arm64-v8a' }}"
-          src=$(ls -d /tmp/runtime/*/ 2>/dev/null | head -1); cp -a "${src:-/tmp/runtime/}." "runtime/out/${{ inputs.flavor == 'x64' && 'x86_64' || 'arm64-v8a' }}/"
-          ls -la "runtime/out/${{ inputs.flavor == 'x64' && 'x86_64' || 'arm64-v8a' }}"
+          mkdir -p "runtime/out/${{ env.FLAVOR == 'x64' && 'x86_64' || 'arm64-v8a' }}"
+          src=$(ls -d /tmp/runtime/*/ 2>/dev/null | head -1); cp -a "${src:-/tmp/runtime/}." "runtime/out/${{ env.FLAVOR == 'x64' && 'x86_64' || 'arm64-v8a' }}/"
+          ls -la "runtime/out/${{ env.FLAVOR == 'x64' && 'x86_64' || 'arm64-v8a' }}"
       - name: Build the runtime
         if: steps.pick.outputs.source != 'artifact'
-        run: runtime/build-runtime.sh ${{ inputs.flavor == 'x64' && 'x86_64' || 'arm64-v8a' }}
+        run: runtime/build-runtime.sh ${{ env.FLAVOR == 'x64' && 'x86_64' || 'arm64-v8a' }}
       - name: The bundle the APK build checks
-        run: python3 -I tooling/check_runtime_bundle.py ${{ inputs.flavor }}
+        run: python3 -I tooling/check_runtime_bundle.py ${{ env.FLAVOR }}
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
-          name: runtime-out-${{ inputs.flavor }}
+          name: runtime-out-${{ env.FLAVOR }}
           path: runtime/out
           retention-days: 7
 
@@ -130,7 +137,7 @@ jobs:
           gradle-version: ${{ env.GRADLE_VERSION }}
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
-          name: runtime-out-${{ inputs.flavor }}
+          name: runtime-out-${{ env.FLAVOR }}
           path: runtime/out
       # local.properties is gitignored, and settings.gradle.kts reads it before anything
       # else runs: without it Gradle fails on the first line of the build.
@@ -164,10 +171,10 @@ jobs:
       # --no-companion: the licensed companion pack stays out of the repository,
       # and this build is for testing the app itself.
       - name: Build APK
-        run: tooling/build-apk.sh -f ${{ inputs.flavor }} --no-companion --no-star
+        run: tooling/build-apk.sh -f ${{ env.FLAVOR }} --no-companion --no-star
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
-          name: dsh-go-apk-${{ inputs.flavor }}
+          name: dsh-go-apk-${{ env.FLAVOR }}
           path: app/build/app/outputs/flutter-apk/*.apk
           retention-days: 14
           if-no-files-found: error
@@ -175,6 +182,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag="apk-${{ inputs.flavor }}-${GITHUB_RUN_ID}"
+          tag="apk-${{ env.FLAVOR }}-${GITHUB_RUN_ID}"
           gh release create "$tag" app/build/app/outputs/flutter-apk/*.apk -t "$tag" -n "dsh-go ${GITHUB_SHA:0:7}"
 
