@@ -1,4 +1,4 @@
-# Builds an installable dsh-go APK from any branch, for testing a change on a
+# Builds and publishes an installable dsh-go APK from main. for testing a change on a
 # real phone. Not a release path: no signing key, no update.json, no upload to
 # any download route — the artifact is a debug-signed build handed to whoever
 # launched the run.
